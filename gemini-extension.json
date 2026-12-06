@@ -1,0 +1,11 @@
+{
+  "name": "upwink",
+  "version": "1.0.0",
+  "description": "Read what visitors reported on your website (element, screenshot, console errors), fix it and close it.",
+  "mcpServers": {
+    "upwink": {
+      "httpUrl": "https://upwink.app/mcp"
+    }
+  },
+  "contextFileName": "AGENTS.md"
+}

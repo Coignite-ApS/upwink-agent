@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "upwink": {
+      "type": "http",
+      "url": "https://upwink.app/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "upwink",
+  "description": "Upwink for coding agents: read what people reported on your site, fix it and close it.",
+  "owner": {
+    "name": "Coignite ApS",
+    "url": "https://upwink.app"
+  },
+  "plugins": [
+    {
+      "name": "upwink",
+      "source": "./plugins/upwink",
+      "description": "Someone clicks a spot on your site. Your agent gets the element, screenshot and console errors over MCP, fixes it and closes it.",
+      "category": "development",
+      "tags": ["feedback", "bug-reports", "website", "mcp"]
+    }
+  ]
+}
