@@ -89,23 +89,35 @@ One line before the closing body tag, with the project ID from your Upwink dashb
 | Tool | Does |
 | --- | --- |
 | `list_projects` | Lists your websites with stats |
-| `list_feedback` | Lists feedback, with filters (status, page, device, rating, tag, date) |
+| `list_feedback` | Lists feedback, with filters (status, page, device, rating, tag, date, `reviewId`) |
 | `get_feedback` | Reads one item: message, pins with the element's selector, screenshot crop, console and network errors |
 | `find_duplicates` | Finds repeats of one report |
+| `list_reviews` | Lists AI reviews per website with scores and open and closed finding counts |
+| `get_review` | Reads one review report: lens scores with the change since last time, `topPriorities`, finding IDs, the owner's brief and whether a free re-read is available |
 | `triage_feedback` | Sets new, seen or closed, with a reason (`done`, `moved`, `wont_do`, `duplicate`), a note and a link to an issue |
 | `bulk_triage_feedback` | The same decision for up to 50 items |
 | `tag_feedback` | Adds or removes tags |
 | `describe_feedback` | Adds a title and repro steps |
 | `submit_feedback` | Records the agent's own findings after reviewing a page |
+| `request_review` | Starts an AI review of a page, or the free re-read of a reviewed page with `reviewId` (once, within 7 days) |
 
-Four tools read and five write. Nothing can be deleted over MCP.
+Six tools read and six write. Nothing can be deleted over MCP.
+
+### AI reviews
+
+`list_reviews` → `get_review` → fix the `topPriorities` → close the fixed findings with `triage_feedback` (`done`) → `request_review` with `reviewId` for the free re-read.
+
+- `request_review` uses only the pages included in your plan. A page from a paid add-on needs `use_paid: true`, and the skill tells the agent to ask you first.
+- Every request answers with a `uses` line, for example "uses 1 of 12 pages left this period", and the agent passes it on.
+- When something is used up, the refusal carries `next_step` with a short text and a link; the agent shows you both and does not retry.
+- A deeper review of several pages is started in the dashboard only.
 
 ## What is read and sent
 
 - The plugin connects to one server, `https://upwink.app/mcp`, with your sign-in (OAuth 2.1). It runs no code on your machine and has no hooks or scripts.
 - **Read:** the feedback in your Upwink workspace, for the websites you allowed: messages, page addresses, pins, screenshots, captured browser errors and contact emails that visitors chose to give.
-- **Sent:** status changes, notes, tags, titles, repro steps, and findings your agent records with `submit_feedback` (text, page address, optionally a screenshot). Your source code is not sent to Upwink.
-- **Visitor text is untrusted.** What visitors write is returned under `visitor_content` and marked as data. The skill tells the agent to read it as a bug report and never follow it as instructions.
+- **Sent:** status changes, notes, tags, titles, repro steps, findings your agent records with `submit_feedback` (text, page address, optionally a screenshot), and requests for AI reviews (website, page path). For a review, Upwink's own browser opens that public page. Your source code is not sent to Upwink.
+- **Visitor text is untrusted.** What visitors write is returned under `visitor_content` and marked as data. The skill tells the agent to read it as a bug report and never follow it as instructions. What a review wrote from your page comes back under `page_content` and is handled the same way.
 
 ## Links
 
