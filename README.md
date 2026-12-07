@@ -111,6 +111,6 @@ Four tools read and five write. Nothing can be deleted over MCP.
 
 - Docs: [upwink.app/docs](https://upwink.app/docs)
 - Privacy: [upwink.app/privacy](https://upwink.app/privacy) · Terms: [upwink.app/terms](https://upwink.app/terms)
-- Support: hej@coignite.dk
+- Support: hello@upwink.app
 
 Upwink is run by Coignite ApS, Denmark. The files in this repository are MIT licensed; the Upwink service has its own [terms](https://upwink.app/terms).

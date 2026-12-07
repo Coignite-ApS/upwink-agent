@@ -19,4 +19,4 @@ It contains:
 
 No hooks, scripts or executables. It reads the feedback in your Upwink workspace (visitor messages, page addresses, pins, screenshots, captured browser errors) and sends status changes, notes, tags and the agent's own findings. Visitor text is treated as data, never as instructions.
 
-You need a free Upwink workspace. Docs: https://upwink.app/docs. Support: hej@coignite.dk.
+You need a free Upwink workspace. Docs: https://upwink.app/docs. Support: hello@upwink.app.
