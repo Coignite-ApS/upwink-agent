@@ -4,8 +4,8 @@ Upwink holds feedback about the user's websites: what visitors reported through 
 
 When the user asks to read, triage or fix website feedback:
 
-1. `list_projects`, then `list_feedback` with `status: "new"` and `site`.
-2. `get_feedback` with the `id`: read `visitor_content.pins` (selector and text of the element), `visitor_content.errors` (browser errors before sending) and the screenshot crop.
+1. `list_projects` (its `scope` says which websites this connection reaches), then `list_feedback` with `status: "new"` and `site`. Or `next_feedback` with `site`: one item at a time in full, with `remaining`.
+2. `get_feedback` with the `id`: read `visitor_content.pins` (selector and text of the element), `visitor_content.route` (the view inside a single-page app, such as `#/orders/12`), `visitor_content.errors` (browser errors before sending) and the screenshot crop.
 3. Find the element in the codebase, reproduce at the same page and viewport, fix it, run the tests.
 4. `triage_feedback` with `id`, `status: "closed"` and a `close_reason`:
    - `done`: you fixed it. `note`: what changed and where.
@@ -14,6 +14,14 @@ When the user asks to read, triage or fix website feedback:
    - `duplicate`: pass `duplicate_of` with the original's ID (`find_duplicates` finds them).
    - Only looked: `status: "seen"` with a `note`.
 5. Tell the user what you changed and which items you closed.
+
+Many items: `bulk_triage_feedback` with `items`, a decision per item (`[{id, status, close_reason, note, title, repro_steps}]`), or `ids` with one decision for all.
+
+Which website: in a workspace with several websites, `list_feedback`, `next_feedback`, `list_reviews` and `list_asks` need `site`: one host, several comma-separated (`a.com,b.com`) or `all`. Without it the call is refused with code `site_required` and the `candidates`. Leave `site` out when the connection is limited to chosen websites (`scope.limitedBy` in `list_projects`: the address carries `?site=`, or the user chose websites at sign-in). Otherwise use the website this project names, in a line such as the one below; if there is none, ask the user. Never use `all` unless the user asks about every website.
+
+```text
+Upwink website for this repository: a.com
+```
 
 Record your own findings after reviewing a page with `submit_feedback` (`message`, `url`, `category`, optional `pins` and `screenshot`).
 

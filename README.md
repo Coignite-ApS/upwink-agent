@@ -17,6 +17,8 @@ Agent:  1 new item on example.com: "Can't press Pay on my phone" (pin on button.
 
 You need a free Upwink workspace ([upwink.app](https://upwink.app): 1 website, MCP included, no card). The first time the agent uses a tool, you sign in in the browser and choose read-only or read and write, and which websites it may reach. There is no API key to paste.
 
+**One website per connection.** Add `?site=` to the address and that connection works on that website only: `https://upwink.app/mcp?site=shop.example`, or several, `?site=shop.example,blog.example`. It only narrows what you allowed at sign-in, and nothing is stored on the server: the limit is in your client's configuration. Each website in the Upwink dashboard shows its address with a Copy button. The examples below show both forms.
+
 ### Claude Code
 
 ```text
@@ -26,12 +28,24 @@ You need a free Upwink workspace ([upwink.app](https://upwink.app): 1 website, M
 
 Or in one step, on Claude Code 2.1.275 or later: `/plugin install upwink --marketplace Coignite-ApS/upwink-agent`. Then `/mcp` to sign in. The plugin adds the MCP server and the `upwink` skill. From a shell: `claude plugin marketplace add Coignite-ApS/upwink-agent` and `claude plugin install upwink@upwink`.
 
+The plugin connects with the plain address. For one website only, add the server yourself instead (keep the quotes: zsh reads `?` as a pattern):
+
+```sh
+claude mcp add --transport http upwink "https://upwink.app/mcp?site=shop.example"
+```
+
 ### Cursor
 
 Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json`:
 
 ```json
 { "mcpServers": { "upwink": { "url": "https://upwink.app/mcp" } } }
+```
+
+One website only:
+
+```json
+{ "mcpServers": { "upwink": { "url": "https://upwink.app/mcp?site=shop.example" } } }
 ```
 
 ### VS Code
@@ -49,6 +63,8 @@ codex mcp add upwink --url https://upwink.app/mcp
 codex mcp login upwink
 ```
 
+One website only: `codex mcp add upwink --url "https://upwink.app/mcp?site=shop.example"`.
+
 ### Gemini CLI and Antigravity CLI
 
 ```sh
@@ -61,7 +77,7 @@ In Antigravity CLI, `agy plugin import gemini` converts an installed Gemini exte
 
 | Client | How |
 | --- | --- |
-| Claude (claude.ai, desktop, mobile) | Settings → Connectors → Add custom connector → `https://upwink.app/mcp` |
+| Claude (claude.ai, desktop, mobile) | Settings → Connectors → Add custom connector → `https://upwink.app/mcp`, or `https://upwink.app/mcp?site=shop.example` for one website |
 | Windsurf (Devin Desktop) | `devin mcp add upwink https://upwink.app/mcp`, then `devin mcp login upwink` |
 | Lovable, Bolt, v0, Replit, Base44 | Add a custom MCP server with OAuth: [upwink.app/docs#builders](https://upwink.app/docs#builders) |
 | Any other MCP client | A remote MCP server (Streamable HTTP) at `https://upwink.app/mcp` |
@@ -76,6 +92,16 @@ npx skills add Coignite-ApS/upwink-agent
 
 A skill alone has no MCP connection; add the server as above. For agents that read `AGENTS.md`, copy [AGENTS.md](AGENTS.md) into your project's own.
 
+### Several websites in one workspace
+
+Without `?site=` the connection reaches every website you allowed. When that is more than one, the tools that list (`list_feedback`, `next_feedback`, `list_reviews`, `list_asks`) need `site` in each call: one host, several comma-separated, or `all`. A call without it is refused with code `site_required` and the websites to choose from, so an agent working on one website never gets another's feedback by accident. Tell the agent which website a repository belongs to with one line in the project's `AGENTS.md`:
+
+```text
+Upwink website for this repository: shop.example
+```
+
+With that line, or a connection limited by its address, the agent does not have to ask.
+
 ## Put the widget on your site
 
 One line before the closing body tag, with the project ID from your Upwink dashboard. Or ask your agent: "Add the Upwink widget to this site."
@@ -88,17 +114,18 @@ One line before the closing body tag, with the project ID from your Upwink dashb
 
 | Tool | Does |
 | --- | --- |
-| `list_projects` | Lists your websites with stats |
-| `list_feedback` | Lists feedback, with filters (status, page, device, rating, tag, date) |
-| `get_feedback` | Reads one item: message, pins with the element's selector, screenshot crop, console and network errors |
+| `list_projects` | Lists your websites with stats, and `scope`: what this connection is limited to |
+| `list_feedback` | Lists feedback, with filters (status, page, device, rating, tag, date); `site` takes one website, several comma-separated, or `all` |
+| `get_feedback` | Reads one item: message, pins with the element's selector, the route inside a single-page app, screenshot crop, console and network errors |
+| `next_feedback` | Reads the next item to work on in full, with how many remain |
 | `find_duplicates` | Finds repeats of one report |
 | `triage_feedback` | Sets new, seen or closed, with a reason (`done`, `moved`, `wont_do`, `duplicate`), a note and a link to an issue |
-| `bulk_triage_feedback` | The same decision for up to 50 items |
+| `bulk_triage_feedback` | Up to 50 items in one call: one decision for all (`ids`), or a decision per item (`items`) |
 | `tag_feedback` | Adds or removes tags |
 | `describe_feedback` | Adds a title and repro steps |
 | `submit_feedback` | Records the agent's own findings after reviewing a page |
 
-Four tools read and five write. Nothing can be deleted over MCP.
+These are the feedback tools. The server lists 17 in all, nine that read and eight that write; the ones for AI reviews and feedback requests are in the [docs](https://upwink.app/docs#tools). Nothing can be deleted over MCP.
 
 ## What is read and sent
 

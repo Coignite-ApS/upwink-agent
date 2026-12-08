@@ -32,16 +32,36 @@ The tools come from the MCP server at `https://upwink.app/mcp` (Streamable HTTP,
 - VS Code: `{"servers":{"upwink":{"type":"http","url":"https://upwink.app/mcp"}}}` in `.vscode/mcp.json`
 - Other clients: a remote MCP server with that address. Per client: https://upwink.app/docs#install
 
+To limit a connection to the website this codebase serves, add `?site=` to the address: `https://upwink.app/mcp?site=shop.example` (several: `?site=shop.example,blog.example`). It only narrows what the user allowed at sign-in; a website outside that closes the connection with a clear error. In a shell, keep the quotes (zsh reads `?` as a pattern):
+
+- Claude Code: `claude mcp add --transport http upwink "https://upwink.app/mcp?site=shop.example"`
+- Codex: `codex mcp add upwink --url "https://upwink.app/mcp?site=shop.example"`
+- Cursor: `{"mcpServers":{"upwink":{"url":"https://upwink.app/mcp?site=shop.example"}}}` in `.cursor/mcp.json`
+
 A read-only connection has the read tools only. If a write is refused, tell the user to reconnect with read and write.
+
+## Which website
+
+A workspace can hold several websites, and this codebase usually serves one of them. `list_projects` returns `scope`: `sites` (the hosts this connection reaches) and `limitedBy` (`address`: the connection address carries `?site=`; `credential`: the user chose websites at sign-in or on the token; `null`: every website of the workspace).
+
+When the connection reaches several websites and is not limited, the listing tools (`list_feedback`, `next_feedback`, `list_reviews`, `list_asks`) need `site`: one host (`"shop.example"`), several comma-separated (`"shop.example,blog.example"`) or `"all"`. Without it the call is refused with code `site_required`, `candidates` (each website with how many items are `new`, `open` and `total`) and `next_step`. `site` can be left out when the workspace has one website, when the connection is limited, when the call names a `projectId`, `reviewId` or `askId`, and for `get_feedback` by ID.
+
+Find the website in this order:
+
+1. The connection is limited (`scope.limitedBy` is `address` or `credential`): leave `site` out, or pass it to pick among the websites it reaches.
+2. The project says which: a line in its `AGENTS.md` (or the file your agent reads) such as `Upwink website for this repository: shop.example`.
+3. Otherwise ask the user, showing the `candidates`. Offer to add the line from step 2 so the next session knows.
+
+Never fall back to `site: "all"` on your own. Use it only when the user asks about every website.
 
 ## The loop
 
-1. **`list_projects`**: the workspace's websites with `site` (host name), ID and stats. Pick the one this codebase serves; ask if it is unclear. If `stats.upgrade` is present, pass that line on to the user.
-2. **`list_feedback`** with `status: "new"` and `site`: previews, newest first. Useful filters: `category` (`bug`, `idea`, `feedback`), `since` (`7d`, `2026-12-01`), `url` (`/checkout`), `device`, `maxRating`, `tag`. `errorCount` tells you which items carry browser errors. More than a page: pass `nextCursor` back as `cursor`.
+1. **`list_projects`**: the websites this connection reaches with `site` (host name), ID, stats and `scope`. Pick the one this codebase serves (see "Which website"). If `stats.upgrade` is present, pass that line on to the user.
+2. **`list_feedback`** with `status: "new"` and `site`: previews, newest first. Each carries `visitor_content.pins` (the first five), often where the task is when the message is short, and `visitor_content.route`: the view inside a single-page app (`#/orders/12`), when the page has one. Useful filters: `category` (`bug`, `idea`, `feedback`), `since` (`7d`, `2026-12-01`), `url` (`/checkout`), `device`, `maxRating`, `tag`. `errorCount` tells you which items carry browser errors. More than a page: pass `nextCursor` back as `cursor`.
 3. **`get_feedback`** with `id`: the whole item.
    - `visitor_content.pins`: numbered pins. Each has `selector` and `text` of the element, an optional `note`, and positions. "#2" in the message means the pin with `n: 2`.
    - `visitor_content.errors`: what went wrong in their browser before they wrote, oldest first. `-12s` means 12 seconds before sending. Start a bug here.
-   - `visitor_content.url`, viewport, browser, OS, device: where and on what it happened.
+   - `visitor_content.url`, `visitor_content.route` (the view inside a single-page app, such as `#/orders/12`; `url` is the page without it), viewport, browser, OS, device: where and on what it happened.
    - The image is a crop around the pins. Pass `image: "full"` only when the crop is not enough, `image: "none"` when you do not need it.
 4. **Find it in the code.** Search for the pin's selector, its text and the page's route. Match error lines to source files.
 5. **Reproduce** when you can: same page, same viewport and device type, same steps. If the captured errors already name the cause, say so and go on.
@@ -49,11 +69,13 @@ A read-only connection has the read tools only. If a write is refused, tell the 
 7. **Record the outcome** with `triage_feedback` (below). Close as `done` only when the fix is made and checked. If the user deploys separately, say in the note that it is fixed in code and not yet live.
 8. **Tell the user** what you changed and which items you closed.
 
-Several items at once: `find_duplicates` (`id`) lists repeats of one report; close them with `duplicate_of`. `bulk_triage_feedback` (`ids`, same fields) records one decision for up to 50 items. `tag_feedback` (`ids`, `add`, `remove`) groups items by theme, for example `checkout`, `mobile`, `p1`. `describe_feedback` (`id`, `title`, `repro_steps`) leaves a title and repro steps in your own words for the owner and the next agent.
+One item at a time: `next_feedback` (`site`, optional `status`, `category`, `tag`, `since`, `order`: `newest`, `oldest` or `severity`) returns the next item in full, as `get_feedback` does but without an image unless you pass `image: "crop"` or `"full"`, plus `remaining`. Decide, record it with `triage_feedback`, call again; an item you triaged does not come back. Pass `skip` with the IDs you chose to leave undecided.
+
+Several items at once: `find_duplicates` (`id`) lists repeats of one report; close them with `duplicate_of`. `bulk_triage_feedback` records up to 50 items in one call: `ids` with one decision for all of them, or `items` with a decision each, for example `{"items":[{"id":"A","status":"closed","close_reason":"done","note":"Fixed in Header.css."},{"id":"B","status":"seen","note":"Needs a decision on copy.","title":"Unclear plan names"}]}`. Each item takes the `triage_feedback` fields plus `title`, `repro_steps`, `add_tags` and `remove_tags`, and every ID gets its own result. `tag_feedback` (`ids`, `add`, `remove`) groups items by theme, for example `checkout`, `mobile`, `p1`. `describe_feedback` (`id`, `title`, `repro_steps`) leaves a title and repro steps in your own words for the owner and the next agent.
 
 ## Recording the outcome
 
-`triage_feedback` takes `id` and `status` (`new`, `seen`, `closed`), and when closing a `close_reason`:
+`triage_feedback` takes `id` and `status` (`new`, `seen`, `closed`), optionally `title` and `repro_steps` in the same call, and when closing a `close_reason`:
 
 | `close_reason` | When | Also pass |
 | --- | --- | --- |
