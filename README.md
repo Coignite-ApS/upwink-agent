@@ -152,7 +152,7 @@ An item in an answer is short. `more` names the details it has, with a count whe
 
 Nothing can be deleted over MCP. Parameters of every tool: [upwink.app/docs#tools](https://upwink.app/docs#tools).
 
-The two blocks above are written from the server's registry. To regenerate them, run this in the Upwink repository, with the path to this one:
+The two blocks above and the whole skill (`plugins/upwink/skills/upwink/SKILL.md`, also served at https://upwink.app/skill.md) are written from the server's registry: do not edit them here. To regenerate, run this in the Upwink repository, with the path to this one:
 
 ```sh
 node scripts/mcp-docs.mjs --agent=../upwink-agent
