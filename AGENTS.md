@@ -23,9 +23,9 @@ An item in an answer is short. `more` names the details it has, with a count whe
 | Group (`fields`) | Holds | Worth fetching |
 |---|---|---|
 | `msg` | the whole message | when it was cut at 240 characters |
-| `pins` | each pin in full: selector, place, screenshot labels ("#2" in a message is pin 2) | to find the element in the code |
+| `pins` | each pin in full: selector, place, the chosen area, screenshot labels ("#2" in a message is pin 2) | to find the element in the code |
 | `errors` | console and network errors of the visitor’s browser | bugs, before touching code |
-| `client` | browser, OS, screen, viewport, time zone, language | layout or device bugs |
+| `client` | browser, OS, screen, viewport; time zone and language under visitor_content | layout or device bugs |
 | `repro` | steps to reproduce, added by the owner or an agent | before reproducing |
 | `shot` | the screenshot as an image, one item per call (the crop around the pins; image=full for all) | only when message and pins do not show what is wrong |
 <!-- /mcp:groups -->
