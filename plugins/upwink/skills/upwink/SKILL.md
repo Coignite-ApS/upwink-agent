@@ -1,6 +1,6 @@
 ---
 name: upwink
-description: Work with website feedback from Upwink over its MCP server: what visitors reported through the feedback widget (the element they pinned, their console errors, a screenshot), AI review findings and your own notes. Use when the user mentions Upwink, asks what visitors or users say about the site, wants bug reports or feedback triaged, fixed, tagged or closed, asks to fix the newest reported bug, or wants a page reviewed and the findings worked through.
+description: "Work with website feedback from Upwink over its MCP server: what visitors reported through the feedback widget (the element they pinned, their console errors, a screenshot), AI review findings and your own notes. Use when the user mentions Upwink, asks what visitors or users say about the site, wants bug reports or feedback triaged, fixed, tagged or closed, asks to fix the newest reported bug, or wants a page reviewed and the findings worked through."
 license: MIT
 metadata:
   author: Coignite ApS
