@@ -1,8 +1,8 @@
 {
   "name": "upwink",
   "displayName": "Upwink",
-  "version": "1.0.0",
-  "description": "Read what visitors reported on your website (element, screenshot, console errors), fix it and close it.",
+  "version": "1.1.0",
+  "description": "Read what visitors reported on your website (element, screenshot, console errors), fix it and close it. Work through Upwink AI page reviews and request the free re-read.",
   "author": {
     "name": "Coignite ApS",
     "url": "https://upwink.app"
