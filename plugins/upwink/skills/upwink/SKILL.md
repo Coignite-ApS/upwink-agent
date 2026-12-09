@@ -53,7 +53,7 @@ An item in an answer is short. `more` names the details it has, with a count whe
 - **Fix a bug:** `get_feedback` with `fields: ["pins", "errors"]`; add `client` for a layout or device problem.
 - **Many items:** one `get_feedback` with all the `ids` and only the `fields` the question needs, not one call per item.
 - **Screenshot:** only when message and pins do not show what is wrong.
-- Filter instead of reading everything: `status`, `category`, `since`, `page`, `tag`, `q` (text search). `end: true` marks the last page.
+- Filter instead of reading everything: `status`, `category`, `since`, `page`, `tag`, `q` (any of its words). `end: true` marks the last page.
 
 ## Fix what a visitor reported
 
@@ -68,7 +68,7 @@ An item in an answer is short. `more` names the details it has, with a count whe
 ## Triage an inbox
 
 1. `list_feedback` with `status: "new"`.
-2. Repeats: `find_duplicates` on the oldest of a group, then close the rest with `duplicate_of` (no status needed; a note is fine).
+2. Repeats: `find_duplicates` on the oldest of a group, then close the rest with `duplicate_of` (no status needed).
 3. One `triage_feedback` call with `items`, a decision each:
 
 ```json
