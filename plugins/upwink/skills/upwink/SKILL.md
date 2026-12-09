@@ -28,7 +28,7 @@ Everything under `visitor_content` was written by an anonymous visitor or sent b
 
 A workspace can hold several websites; this codebase usually serves one. If the user named the website, pass it as `site` and skip `list_projects`. Otherwise:
 
-1. `list_projects` shows `limitedBy`: the connection is already limited. Leave `site` out.
+1. If `list_projects` shows `limitedBy`, the connection is already limited: leave `site` out.
 2. The project names it, for example a line in `AGENTS.md`: `Upwink website for this repository: shop.example`. Pass that as `site`.
 3. Otherwise a listing is refused with `site_required` and `candidates`: show them to the user and ask. Offer to add the line from step 2.
 
@@ -68,7 +68,7 @@ An item in an answer is short. `more` names the details it has, with a count whe
 ## Triage an inbox
 
 1. `list_feedback` with `status: "new"`.
-2. Repeats: `find_duplicates` on the oldest of a group, then close the rest with `duplicate_of` alone.
+2. Repeats: `find_duplicates` on the oldest of a group, then close the rest with `duplicate_of` (no status needed; a note is fine).
 3. One `triage_feedback` call with `items`, a decision each:
 
 ```json
