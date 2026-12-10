@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Coignite ApS
   homepage: https://upwink.app
-  mcp-server-version: 0.14.0
+  mcp-server-version: 0.15.0
 ---
 
 <!-- Written from the Upwink MCP registry (npm run docs:mcp in the upwink repository). Do not edit here. -->

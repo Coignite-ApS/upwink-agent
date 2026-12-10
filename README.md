@@ -115,7 +115,7 @@ One line before the closing body tag, with the project ID from your Upwink dashb
 Answers are short by default, so the agent spends few tokens: a list gives each item in a few words and `more`, the details it has. The agent fetches only the details a task needs, for up to 20 items in one call (`get_feedback` with `ids` and `fields`), and the screenshot only when it asks for it (`fields: ["shot"]`). One tool, `triage_feedback`, records a decision for one item or many (`id`, `ids` or `items`), tags, title and repro steps included. `response_format: "detailed"` gives every field, as earlier versions answered.
 
 <!-- mcp:tools -->
-MCP 0.14.0, 14 tools: nine read, five write.
+MCP 0.15.0, 14 tools: nine read, five write.
 
 | Tool | Access | What it does | When to use it |
 |---|---|---|---|
