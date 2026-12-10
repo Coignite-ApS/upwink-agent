@@ -1,5 +1,7 @@
 # Upwink for coding agents
 
+[![Upwink MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/app.upwink/upwink/badges/score.svg)](https://glama.ai/mcp/connectors/app.upwink/upwink)
+
 **Someone clicks a spot on your site. Your agent fixes it.**
 
 [Upwink](https://upwink.app) puts a small feedback button on your website. A visitor clicks what is wrong, writes a line and sends. Your coding agent gets the exact element, a screenshot, the page and the console errors from their browser, fixes it in your codebase and closes the item. Nobody retypes a bug report.
