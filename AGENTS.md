@@ -22,12 +22,12 @@ An item in an answer is short. `more` names the details it has, with a count whe
 
 | Group (`fields`) | Holds | Worth fetching |
 |---|---|---|
-| `msg` | the whole message | when more names msg |
-| `pins` | each pin in full: selector, place, the chosen area, screenshot labels ("#2" in a message is pin 2) | to find the element in the code |
+| `msg` | the whole message | if cut |
+| `pins` | each pin in full: selector, place, the chosen area, screenshot labels ("#2" in a message is pin 2) | exactly where: review, fix with them |
 | `errors` | console and network errors of the visitor’s browser | bugs, before touching code |
 | `client` | browser, OS, screen, viewport; time zone and language under visitor_content | layout or device bugs |
-| `repro` | steps to reproduce, added by the owner or an agent | before reproducing |
-| `shot` | the screenshot as an image, one item per call (the crop around the pins; image=full for all) | only when message and pins do not show what is wrong |
+| `repro` | steps to reproduce (owner or agent) | before reproducing |
+| `shot` | the screenshot, pins drawn (crop; image=full: all) | review, fix: shows what words miss |
 <!-- /mcp:groups -->
 
 Which website: in a workspace with several websites, `list_feedback`, `next_feedback`, `list_reviews` and `list_asks` need `site`: one host, several comma-separated (`a.com,b.com`) or `all`. Without it the call is refused with code `site_required` and the `candidates`. Leave `site` out when the connection is limited to chosen websites (`list_projects` has `limitedBy`: the address carries `?site=`, or the user chose websites at sign-in). Otherwise use the website this project names, in a line such as the one below; if there is none, ask the user. Never use `all` unless the user asks about every website.
