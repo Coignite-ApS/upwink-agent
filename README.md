@@ -1,6 +1,7 @@
 # Upwink for coding agents
 
 [![Upwink MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/app.upwink/upwink/badges/score.svg)](https://glama.ai/mcp/connectors/app.upwink/upwink)
+[![mcptry](https://mcptry.com/badge/app.upwink/upwink)](https://mcptry.com/servers/app.upwink/upwink)
 
 **Someone clicks a spot on your site. Your agent fixes it.**
 
