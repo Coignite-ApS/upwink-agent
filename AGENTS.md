@@ -41,7 +41,7 @@ Record your own findings after reviewing a page with `submit_feedback` (`message
 AI reviews: `list_reviews` → `get_review` (`id`) → fix the `topPriorities` (read each with `get_feedback`; `list_feedback` with `reviewId` lists all findings) → close the fixed ones with `triage_feedback` (`done`) → `request_review` with `{ "reviewId": "..." }` alone for the free re-read (once per review, within 7 days, uses no page).
 
 - Never pass `use_paid: true` without the user's explicit yes to spending a paid add-on page.
-- Always tell the user the `uses` line from `request_review` (for example "uses 1 of 12 pages left this period").
+- Always tell the user the `uses` line from `request_review` (for example "uses 1 of 8 pages left this period").
 - If a call returns `isError` with `next_step`, show the user `next_step.text` and `next_step.url` and do not retry.
 - A deeper review of several pages is started in the dashboard only; tell the user so.
 
