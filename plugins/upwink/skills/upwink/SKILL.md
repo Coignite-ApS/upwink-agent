@@ -95,7 +95,7 @@ Add the server `https://upwink.app/mcp`. The user signs in in the browser (no AP
 
 <!-- mcp:clients-md -->
 - Claude Code: Run `claude mcp add --transport http upwink https://upwink.app/mcp`, then `/mcp` and sign in.
-- Cursor: Settings → MCP → Add custom MCP, add `"upwink": { "url": "https://upwink.app/mcp" }` and sign in.
+- Grok Build (Cursor): Settings → MCP → Add custom MCP, add `"upwink": { "url": "https://upwink.app/mcp" }` and sign in.
 - Codex: Run `codex mcp add upwink --url https://upwink.app/mcp`, then `codex mcp login upwink`.
 <!-- /mcp:clients-md -->
 

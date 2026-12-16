@@ -167,7 +167,7 @@ node scripts/mcp-docs.mjs --agent=../upwink-agent
 `list_reviews` → `get_review` → fix the `topPriorities` → close the fixed findings with `triage_feedback` (`done`) → `request_review` with `reviewId` for the free re-read.
 
 - `request_review` uses only the pages included in your plan. A page from a paid add-on needs `use_paid: true`, and the skill tells the agent to ask you first.
-- Every request answers with a `uses` line, for example "uses 1 of 12 pages left this period", and the agent passes it on.
+- Every request answers with a `uses` line, for example "uses 1 of 8 pages left this period", and the agent passes it on.
 - When something is used up, the refusal carries `next_step` with a short text and a link; the agent shows you both and does not retry.
 - A deeper review of several pages is started in the dashboard only.
 
